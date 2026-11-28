@@ -436,10 +436,17 @@ namespace project_akhir_stock_gudang
         {
             if (keyData == Keys.Escape)
             {
-                kembali_ke_login2_Click(this, EventArgs.Empty); 
+                kembali_ke_login2_Click(this, EventArgs.Empty);
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void fotoRiwayat_Click(object sender, EventArgs e)
+        {
+            formRiwayatTransaksiKasir riwayatTransaksiForm = new formRiwayatTransaksiKasir();
+            riwayatTransaksiForm.Show();
+            this.Hide();
         }
     }
 }

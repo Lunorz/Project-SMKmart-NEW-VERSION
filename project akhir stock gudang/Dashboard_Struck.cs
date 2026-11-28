@@ -16,10 +16,12 @@ namespace project_akhir_stock_gudang
     {
         private readonly string usernameKasir;
         private Bitmap gambarStrukUntukCetak;
-        public Dashboard_Struck(string username)
+        private readonly bool modeRiwayat;
+        public Dashboard_Struck(string username,bool dariRiwayat = false)
         {
             InitializeComponent();
 
+            modeRiwayat = dariRiwayat;
             btnTransaksiBaru.Visible = true;
 
             btnPrint.BringToFront();

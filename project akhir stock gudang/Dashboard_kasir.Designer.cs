@@ -35,6 +35,7 @@
             label6 = new Label();
             label5 = new Label();
             panel2 = new Panel();
+            fotoRiwayat = new PictureBox();
             panel4 = new Panel();
             label_tanggal_transaksi = new Label();
             label2 = new Label();
@@ -52,6 +53,7 @@
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)fotoGir).BeginInit();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)fotoRiwayat).BeginInit();
             panel4.SuspendLayout();
             panel3.SuspendLayout();
             panel5.SuspendLayout();
@@ -126,6 +128,7 @@
             // panel2
             // 
             panel2.BackColor = Color.Honeydew;
+            panel2.Controls.Add(fotoRiwayat);
             panel2.Controls.Add(panel4);
             panel2.Controls.Add(panel3);
             panel2.Dock = DockStyle.Top;
@@ -134,6 +137,20 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(686, 133);
             panel2.TabIndex = 3;
+            // 
+            // fotoRiwayat
+            // 
+            fotoRiwayat.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            fotoRiwayat.BackColor = Color.Transparent;
+            fotoRiwayat.Cursor = Cursors.Hand;
+            fotoRiwayat.Image = (Image)resources.GetObject("fotoRiwayat.Image");
+            fotoRiwayat.Location = new Point(584, 10);
+            fotoRiwayat.Name = "fotoRiwayat";
+            fotoRiwayat.Size = new Size(30, 30);
+            fotoRiwayat.SizeMode = PictureBoxSizeMode.Zoom;
+            fotoRiwayat.TabIndex = 14;
+            fotoRiwayat.TabStop = false;
+            fotoRiwayat.Click += fotoRiwayat_Click;
             // 
             // panel4
             // 
@@ -329,6 +346,7 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)fotoGir).EndInit();
             panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)fotoRiwayat).EndInit();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
             panel3.ResumeLayout(false);
@@ -360,5 +378,6 @@
         private Label label5;
         private Label label6;
         private PictureBox fotoGir;
+        private PictureBox fotoRiwayat;
     }
 }
