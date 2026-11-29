@@ -22,7 +22,7 @@ namespace project_akhir_stock_gudang
             InitializeComponent();
 
             modeRiwayat = dariRiwayat;
-            btnTransaksiBaru.Visible = true;
+            btnTransaksiBaru.Visible = !modeRiwayat;
 
             btnPrint.BringToFront();
             btnTransaksiBaru.BringToFront();
@@ -32,10 +32,18 @@ namespace project_akhir_stock_gudang
 
             AturTampilanDgvStruk();
 
-            string nomor = BuatNomorTransaksi();
-            DateTime tanggal = DateTime.Now;
+            if (!modeRiwayat)
+            {
+                string nomor = BuatNomorTransaksi();
+                DateTime tanggal = DateTime.Now;
 
-            AturInformasiStruk(nomor, tanggal);
+                AturInformasiStruk(nomor, tanggal);
+            }
+            else
+            {
+                LblNomorStruk.Text = "-";
+                lblTanggalStruk.Text = "-";
+            }
 
             printDocument1.PrintPage -= DokumenCetak_PrintPage;
             printDocument1.PrintPage += DokumenCetak_PrintPage;
@@ -278,7 +286,7 @@ namespace project_akhir_stock_gudang
             pnlstruk.SendToBack();
 
             btnPrint.Visible = true;
-            btnTransaksiBaru.Visible = true;
+            btnTransaksiBaru.Visible = !modeRiwayat;
 
             btnPrint.BringToFront();
             btnTransaksiBaru.BringToFront();
@@ -345,7 +353,7 @@ namespace project_akhir_stock_gudang
             pnlstruk.SendToBack();
 
             btnPrint.Visible = true;
-            btnTransaksiBaru.Visible = true;
+            btnTransaksiBaru.Visible = !modeRiwayat;
 
             btnPrint.BringToFront();
             btnTransaksiBaru.BringToFront();
@@ -473,9 +481,13 @@ namespace project_akhir_stock_gudang
 
         }
 
-        private void Dashboard_Struck_FormClosed(object sender, FormClosedEventArgs e)
+        private void Dashboard_Struck_FormClosed(
+      object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            if (!modeRiwayat)
+            {
+                Application.Exit();
+            }
         }
 
         private void btnTransaksiBaru_Click(object sender, EventArgs e)
@@ -499,5 +511,14 @@ namespace project_akhir_stock_gudang
             }
         }
 
+        public void CetakUlangDariRiwayat(TransaksiSimpan transaksi)
+        {
+            TampilkanStruk(transaksi);
+
+            this.Shown += (sender, e) =>
+            {
+                btnPrint.PerformClick();
+            };
+        }
     }
 }

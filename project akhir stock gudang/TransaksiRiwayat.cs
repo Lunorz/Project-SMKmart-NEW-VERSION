@@ -9,7 +9,7 @@ namespace project_akhir_stock_gudang
     {
         public string Nama { get; set; } = "";
         public int Qty { get; set; }
-        public int Harga { get; set; }
+        public decimal Harga { get; set; }
     }
 
     public class TransaksiRiwayat

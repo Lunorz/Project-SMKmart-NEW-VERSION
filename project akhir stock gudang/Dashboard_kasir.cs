@@ -18,6 +18,7 @@ namespace project_akhir_stock_gudang
         private List<Produk> daftarProduk = new();
         private List<DetailTransaksi> keranjang = new();
         private string usernameKasir = "";
+        public string UsernameKasir => usernameKasir;
         private formAkunSayaKasir? halamanAkun;
         public Dashboard_kasir(List<DetailTransaksi> dataKeranjang, string username)
         {
@@ -442,11 +443,16 @@ namespace project_akhir_stock_gudang
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
+
         private void fotoRiwayat_Click(object sender, EventArgs e)
         {
-            formRiwayatTransaksiKasir riwayatTransaksiForm = new formRiwayatTransaksiKasir();
-            riwayatTransaksiForm.Show();
+            formRiwayatTransaksiKasir riwayatTransaksiForm =
+                new formRiwayatTransaksiKasir(this);
+
             this.Hide();
+
+            riwayatTransaksiForm.Show();
         }
+
     }
 }

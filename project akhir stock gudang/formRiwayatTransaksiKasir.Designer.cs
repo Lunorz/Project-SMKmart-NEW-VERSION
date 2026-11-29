@@ -50,6 +50,7 @@
             Name = "formRiwayatTransaksiKasir";
             Text = "formRiwayatTransaksiKasir";
             WindowState = FormWindowState.Maximized;
+            FormClosed += formRiwayatTransaksiKasir_FormClosed;
             ResumeLayout(false);
         }
 
