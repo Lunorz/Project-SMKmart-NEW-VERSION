@@ -88,11 +88,11 @@
             // 
             // lblKembaliKeKasir
             // 
-            lblKembaliKeKasir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblKembaliKeKasir.AutoSize = true;
+            lblKembaliKeKasir.Dock = DockStyle.Right;
             lblKembaliKeKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKembaliKeKasir.ForeColor = Color.FromArgb(79, 106, 92);
-            lblKembaliKeKasir.Location = new Point(1078, 0);
+            lblKembaliKeKasir.Location = new Point(1057, 494);
             lblKembaliKeKasir.Name = "lblKembaliKeKasir";
             lblKembaliKeKasir.Size = new Size(19, 20);
             lblKembaliKeKasir.TabIndex = 3;

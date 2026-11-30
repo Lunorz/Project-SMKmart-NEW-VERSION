@@ -38,11 +38,14 @@
             lblUangDiterimaStruk = new Label();
             lblTotalStruk = new Label();
             pnlInfoStruk = new Panel();
+            lblNamaKasir = new Label();
+            lblKasir = new Label();
             lblTanggalStruk = new Label();
             lblJudulTanggalStruk = new Label();
             LblNomorStruk = new Label();
             lblJudulNomorStruk = new Label();
             pnlHeaderStruck = new Panel();
+            pictureBox1 = new PictureBox();
             lblSlogan = new Label();
             lblNamaToko = new Label();
             btnPrint = new Button();
@@ -50,14 +53,13 @@
             printDialog1 = new PrintDialog();
             printDocument1 = new System.Drawing.Printing.PrintDocument();
             printPreviewDialog1 = new PrintPreviewDialog();
-            lblKasir = new Label();
-            lblNamaKasir = new Label();
             pnlstruk.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvStruk).BeginInit();
             pnlFooterStruk.SuspendLayout();
             pnlRingkasan.SuspendLayout();
             pnlInfoStruk.SuspendLayout();
             pnlHeaderStruck.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlstruk
@@ -160,6 +162,27 @@
             pnlInfoStruk.TabIndex = 1;
             pnlInfoStruk.Paint += pnlInfoStruk_Paint;
             // 
+            // lblNamaKasir
+            // 
+            lblNamaKasir.AutoSize = true;
+            lblNamaKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNamaKasir.ForeColor = Color.FromArgb(51, 51, 51);
+            lblNamaKasir.Location = new Point(145, 68);
+            lblNamaKasir.Name = "lblNamaKasir";
+            lblNamaKasir.Size = new Size(0, 20);
+            lblNamaKasir.TabIndex = 10;
+            // 
+            // lblKasir
+            // 
+            lblKasir.AutoSize = true;
+            lblKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblKasir.ForeColor = Color.SeaGreen;
+            lblKasir.Location = new Point(10, 68);
+            lblKasir.Name = "lblKasir";
+            lblKasir.Size = new Size(44, 20);
+            lblKasir.TabIndex = 9;
+            lblKasir.Text = "Kasir";
+            // 
             // lblTanggalStruk
             // 
             lblTanggalStruk.AutoSize = true;
@@ -205,12 +228,24 @@
             // pnlHeaderStruck
             // 
             pnlHeaderStruck.BackColor = Color.SeaGreen;
+            pnlHeaderStruck.Controls.Add(pictureBox1);
             pnlHeaderStruck.Controls.Add(lblSlogan);
             pnlHeaderStruck.Controls.Add(lblNamaToko);
             pnlHeaderStruck.Location = new Point(20, 15);
             pnlHeaderStruck.Name = "pnlHeaderStruck";
             pnlHeaderStruck.Size = new Size(460, 85);
             pnlHeaderStruck.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(10, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(65, 79);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 6;
+            pictureBox1.TabStop = false;
             // 
             // lblSlogan
             // 
@@ -229,7 +264,7 @@
             lblNamaToko.BackColor = Color.SeaGreen;
             lblNamaToko.Font = new Font("Leelawadee UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNamaToko.ForeColor = Color.White;
-            lblNamaToko.Location = new Point(64, 0);
+            lblNamaToko.Location = new Point(73, 0);
             lblNamaToko.Name = "lblNamaToko";
             lblNamaToko.Size = new Size(190, 46);
             lblNamaToko.TabIndex = 5;
@@ -277,27 +312,6 @@
             printPreviewDialog1.Name = "printPreviewDialog1";
             printPreviewDialog1.Visible = false;
             // 
-            // lblKasir
-            // 
-            lblKasir.AutoSize = true;
-            lblKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblKasir.ForeColor = Color.SeaGreen;
-            lblKasir.Location = new Point(10, 68);
-            lblKasir.Name = "lblKasir";
-            lblKasir.Size = new Size(44, 20);
-            lblKasir.TabIndex = 9;
-            lblKasir.Text = "Kasir";
-            // 
-            // lblNamaKasir
-            // 
-            lblNamaKasir.AutoSize = true;
-            lblNamaKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNamaKasir.ForeColor = Color.FromArgb(51, 51, 51);
-            lblNamaKasir.Location = new Point(145, 68);
-            lblNamaKasir.Name = "lblNamaKasir";
-            lblNamaKasir.Size = new Size(0, 20);
-            lblNamaKasir.TabIndex = 10;
-            // 
             // Dashboard_Struck
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
@@ -319,6 +333,7 @@
             pnlInfoStruk.PerformLayout();
             pnlHeaderStruck.ResumeLayout(false);
             pnlHeaderStruck.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -347,5 +362,6 @@
         private PrintPreviewDialog printPreviewDialog1;
         private Label lblKasir;
         private Label lblNamaKasir;
+        private PictureBox pictureBox1;
     }
 }

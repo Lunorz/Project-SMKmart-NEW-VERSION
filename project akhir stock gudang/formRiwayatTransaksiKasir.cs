@@ -36,7 +36,8 @@ namespace project_akhir_stock_gudang
             BukaStrukRiwayat(transaksi, true);
         }
 
-   
+
+
         private void BukaStrukRiwayat(
             TransaksiSimpan transaksi,
             bool cetakOtomatis)
@@ -59,26 +60,20 @@ namespace project_akhir_stock_gudang
                     true
                 );
 
-         
-            formStruk.TampilkanStruk(transaksi);
-
-       
-            formStruk.FormClosed += (sender, e) =>
-            {
-                this.Show();
-                this.Activate();
-            };
-
-            
-            this.Hide();
-
             if (cetakOtomatis)
             {
+                
                 formStruk.CetakUlangDariRiwayat(transaksi);
             }
+            else
+            {
+              
+                formStruk.TampilkanStruk(transaksi);
+            }
 
-            formStruk.Show();
+            formStruk.Show(this);
         }
+
 
         private void formRiwayatTransaksiKasir_FormClosed(
             object sender,

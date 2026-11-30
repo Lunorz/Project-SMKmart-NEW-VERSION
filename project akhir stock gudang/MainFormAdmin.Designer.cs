@@ -40,15 +40,16 @@
             btnMenuLapGudang = new Button();
             btnDataBarang = new Button();
             btnMenuDashboard = new Button();
-            label1 = new Label();
             pnlTopBar = new Panel();
             lblTopBar10 = new Label();
             pnlTopline = new Panel();
             pnlContent = new Panel();
             ucAdminDataUser1 = new ucAdminDataUser();
+            pictureBox1 = new PictureBox();
             pnlSideBar.SuspendLayout();
             pnlTopBar.SuspendLayout();
             pnlContent.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlSideBar
@@ -57,6 +58,7 @@
             pnlSideBar.Angle = 90F;
             pnlSideBar.ColorBottom = Color.FromArgb(26, 90, 56);
             pnlSideBar.ColorTop = Color.FromArgb(38, 119, 74);
+            pnlSideBar.Controls.Add(pictureBox1);
             pnlSideBar.Controls.Add(btnLaba);
             pnlSideBar.Controls.Add(btnPengaturan);
             pnlSideBar.Controls.Add(btnLogAktivitas);
@@ -67,7 +69,6 @@
             pnlSideBar.Controls.Add(btnMenuLapGudang);
             pnlSideBar.Controls.Add(btnDataBarang);
             pnlSideBar.Controls.Add(btnMenuDashboard);
-            pnlSideBar.Controls.Add(label1);
             pnlSideBar.Location = new Point(0, 64);
             pnlSideBar.Name = "pnlSideBar";
             pnlSideBar.Padding = new Padding(16, 24, 16, 24);
@@ -82,7 +83,7 @@
             btnLaba.FlatStyle = FlatStyle.Flat;
             btnLaba.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLaba.ForeColor = Color.FromArgb(230, 247, 238);
-            btnLaba.Location = new Point(16, 342);
+            btnLaba.Location = new Point(16, 338);
             btnLaba.Name = "btnLaba";
             btnLaba.Size = new Size(228, 44);
             btnLaba.TabIndex = 9;
@@ -99,7 +100,7 @@
             btnPengaturan.FlatStyle = FlatStyle.Flat;
             btnPengaturan.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPengaturan.ForeColor = Color.FromArgb(230, 247, 238);
-            btnPengaturan.Location = new Point(16, 442);
+            btnPengaturan.Location = new Point(16, 438);
             btnPengaturan.Name = "btnPengaturan";
             btnPengaturan.Size = new Size(228, 44);
             btnPengaturan.TabIndex = 8;
@@ -116,7 +117,7 @@
             btnLogAktivitas.FlatStyle = FlatStyle.Flat;
             btnLogAktivitas.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogAktivitas.ForeColor = Color.FromArgb(230, 247, 238);
-            btnLogAktivitas.Location = new Point(16, 392);
+            btnLogAktivitas.Location = new Point(16, 388);
             btnLogAktivitas.Name = "btnLogAktivitas";
             btnLogAktivitas.Size = new Size(228, 44);
             btnLogAktivitas.TabIndex = 7;
@@ -146,7 +147,7 @@
             // pnlAktif
             // 
             pnlAktif.BackColor = Color.FromArgb(152, 232, 193);
-            pnlAktif.Location = new Point(16, 146);
+            pnlAktif.Location = new Point(16, 148);
             pnlAktif.Name = "pnlAktif";
             pnlAktif.Size = new Size(4, 24);
             pnlAktif.TabIndex = 1;
@@ -159,7 +160,7 @@
             btnMenuLapPenjualan.FlatStyle = FlatStyle.Flat;
             btnMenuLapPenjualan.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenuLapPenjualan.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuLapPenjualan.Location = new Point(16, 240);
+            btnMenuLapPenjualan.Location = new Point(16, 238);
             btnMenuLapPenjualan.Name = "btnMenuLapPenjualan";
             btnMenuLapPenjualan.Size = new Size(228, 44);
             btnMenuLapPenjualan.TabIndex = 5;
@@ -176,7 +177,7 @@
             btnMenuUser.FlatStyle = FlatStyle.Flat;
             btnMenuUser.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenuUser.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuUser.Location = new Point(16, 136);
+            btnMenuUser.Location = new Point(16, 138);
             btnMenuUser.Name = "btnMenuUser";
             btnMenuUser.Size = new Size(228, 44);
             btnMenuUser.TabIndex = 4;
@@ -193,7 +194,7 @@
             btnMenuLapGudang.FlatStyle = FlatStyle.Flat;
             btnMenuLapGudang.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenuLapGudang.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuLapGudang.Location = new Point(16, 292);
+            btnMenuLapGudang.Location = new Point(16, 288);
             btnMenuLapGudang.Name = "btnMenuLapGudang";
             btnMenuLapGudang.Size = new Size(228, 44);
             btnMenuLapGudang.TabIndex = 3;
@@ -227,7 +228,7 @@
             btnMenuDashboard.FlatStyle = FlatStyle.Flat;
             btnMenuDashboard.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenuDashboard.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuDashboard.Location = new Point(16, 84);
+            btnMenuDashboard.Location = new Point(16, 88);
             btnMenuDashboard.Name = "btnMenuDashboard";
             btnMenuDashboard.Size = new Size(228, 44);
             btnMenuDashboard.TabIndex = 1;
@@ -235,18 +236,6 @@
             btnMenuDashboard.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuDashboard.UseVisualStyleBackColor = false;
             btnMenuDashboard.Click += btnMenuDashboard_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Leelawadee UI", 15F, FontStyle.Bold);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(28, 24);
-            label1.Name = "label1";
-            label1.Size = new Size(140, 35);
-            label1.TabIndex = 0;
-            label1.Text = "ONEMART";
             // 
             // pnlTopBar
             // 
@@ -301,6 +290,17 @@
             ucAdminDataUser1.Size = new Size(1270, 878);
             ucAdminDataUser1.TabIndex = 0;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(69, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(121, 79);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 10;
+            pictureBox1.TabStop = false;
+            // 
             // MainFormAdmin
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -318,17 +318,16 @@
             WindowState = FormWindowState.Maximized;
             FormClosed += MainFormAdmin_FormClosed;
             pnlSideBar.ResumeLayout(false);
-            pnlSideBar.PerformLayout();
             pnlTopBar.ResumeLayout(false);
             pnlTopBar.PerformLayout();
             pnlContent.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private GradientPanel pnlSideBar;
-        private Label label1;
         private Button btnMenuDashboard;
         private Button btnMenuLapPenjualan;
         private Button btnMenuUser;
@@ -344,5 +343,6 @@
         private Button btnLogAktivitas;
         private Button btnPengaturan;
         private Button btnLaba;
+        private PictureBox pictureBox1;
     }
 }

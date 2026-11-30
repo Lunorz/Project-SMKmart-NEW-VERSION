@@ -37,15 +37,16 @@
             btnMenuMasukGudangMainform = new Button();
             pnlAktifGudangMainform = new Panel();
             btnMenuDashboardGudangMainform = new Button();
-            lblLogoGudangMainform = new Label();
             pnlTopBarGudangMainform = new Panel();
             lblJudulGudangMainform = new Label();
             pnlTopLineGudangMainform = new Panel();
             pnlContentGudangMainform = new Panel();
             ucDashboardGudang1 = new ucDashboardGudang();
+            pictureBox1 = new PictureBox();
             pnlSideBarGudangMainform.SuspendLayout();
             pnlTopBarGudangMainform.SuspendLayout();
             pnlContentGudangMainform.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlSideBarGudangMainform
@@ -54,6 +55,7 @@
             pnlSideBarGudangMainform.Angle = 90F;
             pnlSideBarGudangMainform.ColorBottom = Color.FromArgb(26, 90, 56);
             pnlSideBarGudangMainform.ColorTop = Color.FromArgb(38, 119, 74);
+            pnlSideBarGudangMainform.Controls.Add(pictureBox1);
             pnlSideBarGudangMainform.Controls.Add(btnPengaturan);
             pnlSideBarGudangMainform.Controls.Add(btmMenuKeluar);
             pnlSideBarGudangMainform.Controls.Add(btnMenuKeluarGudangMainform);
@@ -61,7 +63,6 @@
             pnlSideBarGudangMainform.Controls.Add(btnMenuMasukGudangMainform);
             pnlSideBarGudangMainform.Controls.Add(pnlAktifGudangMainform);
             pnlSideBarGudangMainform.Controls.Add(btnMenuDashboardGudangMainform);
-            pnlSideBarGudangMainform.Controls.Add(lblLogoGudangMainform);
             pnlSideBarGudangMainform.Location = new Point(0, 0);
             pnlSideBarGudangMainform.Name = "pnlSideBarGudangMainform";
             pnlSideBarGudangMainform.Size = new Size(260, 943);
@@ -74,7 +75,7 @@
             btnPengaturan.FlatAppearance.BorderColor = Color.FromArgb(38, 119, 74);
             btnPengaturan.FlatStyle = FlatStyle.Flat;
             btnPengaturan.ForeColor = Color.FromArgb(230, 247, 238);
-            btnPengaturan.Location = new Point(15, 290);
+            btnPengaturan.Location = new Point(16, 288);
             btnPengaturan.Name = "btnPengaturan";
             btnPengaturan.Size = new Size(228, 44);
             btnPengaturan.TabIndex = 7;
@@ -117,7 +118,7 @@
             btnMenuStokGudangMainform.FlatAppearance.BorderColor = Color.FromArgb(38, 119, 74);
             btnMenuStokGudangMainform.FlatStyle = FlatStyle.Flat;
             btnMenuStokGudangMainform.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuStokGudangMainform.Location = new Point(16, 240);
+            btnMenuStokGudangMainform.Location = new Point(16, 238);
             btnMenuStokGudangMainform.Name = "btnMenuStokGudangMainform";
             btnMenuStokGudangMainform.Size = new Size(228, 44);
             btnMenuStokGudangMainform.TabIndex = 4;
@@ -131,7 +132,7 @@
             btnMenuMasukGudangMainform.FlatAppearance.BorderColor = Color.FromArgb(38, 119, 74);
             btnMenuMasukGudangMainform.FlatStyle = FlatStyle.Flat;
             btnMenuMasukGudangMainform.ForeColor = Color.FromArgb(230, 247, 238);
-            btnMenuMasukGudangMainform.Location = new Point(16, 136);
+            btnMenuMasukGudangMainform.Location = new Point(16, 138);
             btnMenuMasukGudangMainform.Name = "btnMenuMasukGudangMainform";
             btnMenuMasukGudangMainform.Size = new Size(228, 44);
             btnMenuMasukGudangMainform.TabIndex = 3;
@@ -142,7 +143,7 @@
             // pnlAktifGudangMainform
             // 
             pnlAktifGudangMainform.BackColor = Color.FromArgb(152, 232, 193);
-            pnlAktifGudangMainform.Location = new Point(16, 94);
+            pnlAktifGudangMainform.Location = new Point(16, 98);
             pnlAktifGudangMainform.Name = "pnlAktifGudangMainform";
             pnlAktifGudangMainform.Size = new Size(4, 24);
             pnlAktifGudangMainform.TabIndex = 1;
@@ -154,25 +155,13 @@
             btnMenuDashboardGudangMainform.FlatStyle = FlatStyle.Flat;
             btnMenuDashboardGudangMainform.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenuDashboardGudangMainform.ForeColor = Color.White;
-            btnMenuDashboardGudangMainform.Location = new Point(16, 84);
+            btnMenuDashboardGudangMainform.Location = new Point(16, 88);
             btnMenuDashboardGudangMainform.Name = "btnMenuDashboardGudangMainform";
             btnMenuDashboardGudangMainform.Size = new Size(228, 44);
             btnMenuDashboardGudangMainform.TabIndex = 2;
             btnMenuDashboardGudangMainform.Text = "Dashboard";
             btnMenuDashboardGudangMainform.UseVisualStyleBackColor = false;
             btnMenuDashboardGudangMainform.Click += btnMenuDashboardGudangMainform_Click;
-            // 
-            // lblLogoGudangMainform
-            // 
-            lblLogoGudangMainform.AutoSize = true;
-            lblLogoGudangMainform.BackColor = Color.Transparent;
-            lblLogoGudangMainform.Font = new Font("Leelawadee UI", 15F, FontStyle.Bold);
-            lblLogoGudangMainform.ForeColor = Color.White;
-            lblLogoGudangMainform.Location = new Point(28, 24);
-            lblLogoGudangMainform.Name = "lblLogoGudangMainform";
-            lblLogoGudangMainform.Size = new Size(106, 35);
-            lblLogoGudangMainform.TabIndex = 0;
-            lblLogoGudangMainform.Text = "Gudang";
             // 
             // pnlTopBarGudangMainform
             // 
@@ -224,6 +213,17 @@
             ucDashboardGudang1.Size = new Size(1270, 879);
             ucDashboardGudang1.TabIndex = 0;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(69, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(121, 79);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 8;
+            pictureBox1.TabStop = false;
+            // 
             // MainFormGudang
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -240,17 +240,16 @@
             WindowState = FormWindowState.Maximized;
             FormClosed += MainFormGudang_FormClosed;
             pnlSideBarGudangMainform.ResumeLayout(false);
-            pnlSideBarGudangMainform.PerformLayout();
             pnlTopBarGudangMainform.ResumeLayout(false);
             pnlTopBarGudangMainform.PerformLayout();
             pnlContentGudangMainform.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private GradientPanel pnlSideBarGudangMainform;
-        private Label lblLogoGudangMainform;
         private Panel pnlAktifGudangMainform;
         private Panel pnlTopBarGudangMainform;
         private Panel pnlTopLineGudangMainform;
@@ -263,5 +262,6 @@
         private Button btnMenuStokGudangMainform;
         private ucDashboardGudang ucDashboardGudang1;
         private Button btnPengaturan;
+        private PictureBox pictureBox1;
     }
 }
