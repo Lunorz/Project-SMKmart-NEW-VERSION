@@ -88,13 +88,14 @@
             // 
             // lblKembaliKeKasir
             // 
-            lblKembaliKeKasir.AutoSize = true;
-            lblKembaliKeKasir.Dock = DockStyle.Right;
+            lblKembaliKeKasir.AutoSize = false;
+            lblKembaliKeKasir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblKembaliKeKasir.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKembaliKeKasir.ForeColor = Color.FromArgb(79, 106, 92);
-            lblKembaliKeKasir.Location = new Point(1057, 494);
+            lblKembaliKeKasir.Location = new Point(1057, 2);
             lblKembaliKeKasir.Name = "lblKembaliKeKasir";
-            lblKembaliKeKasir.Size = new Size(19, 20);
+            lblKembaliKeKasir.Size = new Size(32, 32);
+            lblKembaliKeKasir.TextAlign = ContentAlignment.MiddleCenter;
             lblKembaliKeKasir.TabIndex = 3;
             lblKembaliKeKasir.Text = "X";
             lblKembaliKeKasir.Click += lblKembaliKeKasir_Click;

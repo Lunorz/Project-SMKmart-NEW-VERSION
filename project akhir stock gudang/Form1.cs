@@ -51,6 +51,18 @@ namespace project_akhir_stock_gudang
             this.Close();
         }
 
+        private void Form1_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (MessageBox.Show(
+                    "Apakah Anda yakin ingin keluar dari aplikasi?",
+                    "Konfirmasi Keluar",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+            }
+        }
+
         private void tombol_login_Click(object sender, EventArgs e)
         {
             string username = textusername.Text.Trim();

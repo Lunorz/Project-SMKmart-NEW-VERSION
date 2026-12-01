@@ -102,6 +102,18 @@ namespace project_akhir_stock_gudang
             Application.Exit();
         }
 
+        private void Dashboard_kasir2_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (MessageBox.Show(
+                    "Apakah Anda yakin ingin keluar dari kasir?",
+                    "Konfirmasi Keluar",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+            }
+        }
+
         private void dgvkeranjang_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
@@ -240,6 +252,15 @@ namespace project_akhir_stock_gudang
 
         private void kembali_ke_Dashboard1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show(
+                    "Kembali ke halaman pemilihan barang?",
+                    "Konfirmasi Navigasi",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
             Dashboard_kasir kembali_ke_kategori = new Dashboard_kasir(
           keranjang,
           usernameKasir

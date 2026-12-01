@@ -162,6 +162,7 @@
             Text = "Dashboard_kasir2";
             WindowState = FormWindowState.Maximized;
             FormClosed += Dashboard_kasir2_FormClosed;
+            FormClosing += Dashboard_kasir2_FormClosing;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvkeranjang).EndInit();

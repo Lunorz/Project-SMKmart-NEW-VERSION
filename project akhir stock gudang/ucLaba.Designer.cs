@@ -41,11 +41,30 @@
             tabUtama = new TabControl();
             tabDaftar = new TabPage();
             dgvDaftar = new DataGridView();
+            colKode = new DataGridViewTextBoxColumn();
+            colBarang = new DataGridViewTextBoxColumn();
+            colStok = new DataGridViewTextBoxColumn();
+            colBeliTerakhir = new DataGridViewTextBoxColumn();
+            colJual = new DataGridViewTextBoxColumn();
+            colLabaBaru = new DataGridViewTextBoxColumn();
             tabLapisan = new TabPage();
             dgvLapisan = new DataGridView();
+            colLapisan = new DataGridViewTextBoxColumn();
+            colMasuk = new DataGridViewTextBoxColumn();
+            colSisa = new DataGridViewTextBoxColumn();
+            colBeli = new DataGridViewTextBoxColumn();
+            colJualL = new DataGridViewTextBoxColumn();
+            colLaba = new DataGridViewTextBoxColumn();
+            colPotensi = new DataGridViewTextBoxColumn();
             lblCatatanLapisan = new Label();
             tabRiwayat = new TabPage();
             dgvRiwayat = new DataGridView();
+            colWaktuR = new DataGridViewTextBoxColumn();
+            colBarangR = new DataGridViewTextBoxColumn();
+            colBeliR = new DataGridViewTextBoxColumn();
+            colJualR = new DataGridViewTextBoxColumn();
+            colOleh = new DataGridViewTextBoxColumn();
+            colAlasan = new DataGridViewTextBoxColumn();
             pnlGap = new Panel();
             pnlAturLuar = new Panel();
             pnlAturDalam = new Panel();
@@ -84,25 +103,6 @@
             pnlKartuPotensiDalam = new Panel();
             lblPotensi = new Label();
             lblPotensiJudul = new Label();
-            colKode = new DataGridViewTextBoxColumn();
-            colBarang = new DataGridViewTextBoxColumn();
-            colStok = new DataGridViewTextBoxColumn();
-            colBeliTerakhir = new DataGridViewTextBoxColumn();
-            colJual = new DataGridViewTextBoxColumn();
-            colLabaBaru = new DataGridViewTextBoxColumn();
-            colLapisan = new DataGridViewTextBoxColumn();
-            colMasuk = new DataGridViewTextBoxColumn();
-            colSisa = new DataGridViewTextBoxColumn();
-            colBeli = new DataGridViewTextBoxColumn();
-            colJualL = new DataGridViewTextBoxColumn();
-            colLaba = new DataGridViewTextBoxColumn();
-            colPotensi = new DataGridViewTextBoxColumn();
-            colWaktuR = new DataGridViewTextBoxColumn();
-            colBarangR = new DataGridViewTextBoxColumn();
-            colBeliR = new DataGridViewTextBoxColumn();
-            colJualR = new DataGridViewTextBoxColumn();
-            colOleh = new DataGridViewTextBoxColumn();
-            colAlasan = new DataGridViewTextBoxColumn();
             pnlPage.SuspendLayout();
             pnlBawah.SuspendLayout();
             pnlKartuTabel.SuspendLayout();
@@ -245,15 +245,69 @@
             dgvDaftar.TabIndex = 2;
             dgvDaftar.SelectionChanged += dgvDaftar_SelectionChanged;
             // 
+            // colKode
+            // 
+            colKode.DataPropertyName = "Kode";
+            colKode.FillWeight = 12F;
+            colKode.HeaderText = "Kode";
+            colKode.MinimumWidth = 6;
+            colKode.Name = "colKode";
+            colKode.ReadOnly = true;
+            // 
+            // colBarang
+            // 
+            colBarang.DataPropertyName = "Nama";
+            colBarang.FillWeight = 26F;
+            colBarang.HeaderText = "Barang";
+            colBarang.MinimumWidth = 6;
+            colBarang.Name = "colBarang";
+            colBarang.ReadOnly = true;
+            // 
+            // colStok
+            // 
+            colStok.DataPropertyName = "Stok";
+            colStok.FillWeight = 9F;
+            colStok.HeaderText = "Stok";
+            colStok.MinimumWidth = 6;
+            colStok.Name = "colStok";
+            colStok.ReadOnly = true;
+            // 
+            // colBeliTerakhir
+            // 
+            colBeliTerakhir.DataPropertyName = "HargaBeliTerakhir";
+            colBeliTerakhir.FillWeight = 18F;
+            colBeliTerakhir.HeaderText = "Harga beli terakhir";
+            colBeliTerakhir.MinimumWidth = 6;
+            colBeliTerakhir.Name = "colBeliTerakhir";
+            colBeliTerakhir.ReadOnly = true;
+            // 
+            // colJual
+            // 
+            colJual.DataPropertyName = "Harga";
+            colJual.FillWeight = 17F;
+            colJual.HeaderText = "\tHarga jual";
+            colJual.MinimumWidth = 6;
+            colJual.Name = "colJual";
+            colJual.ReadOnly = true;
+            // 
+            // colLabaBaru
+            // 
+            colLabaBaru.DataPropertyName = "LabaPerUnitTerbaru";
+            colLabaBaru.FillWeight = 18F;
+            colLabaBaru.HeaderText = "\tLaba/unit (terbaru)";
+            colLabaBaru.MinimumWidth = 6;
+            colLabaBaru.Name = "colLabaBaru";
+            colLabaBaru.ReadOnly = true;
+            // 
             // tabLapisan
             // 
             tabLapisan.BackColor = Color.White;
             tabLapisan.Controls.Add(dgvLapisan);
             tabLapisan.Controls.Add(lblCatatanLapisan);
-            tabLapisan.Location = new Point(4, 32);
+            tabLapisan.Location = new Point(4, 29);
             tabLapisan.Name = "tabLapisan";
             tabLapisan.Padding = new Padding(3);
-            tabLapisan.Size = new Size(816, 595);
+            tabLapisan.Size = new Size(816, 598);
             tabLapisan.TabIndex = 1;
             tabLapisan.Text = "\tLapisan Stok";
             // 
@@ -301,14 +355,77 @@
             dgvLapisan.RowHeadersWidth = 51;
             dgvLapisan.RowTemplate.Height = 56;
             dgvLapisan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLapisan.Size = new Size(810, 545);
+            dgvLapisan.Size = new Size(810, 548);
             dgvLapisan.TabIndex = 4;
+            // 
+            // colLapisan
+            // 
+            colLapisan.DataPropertyName = "NamaBarang";
+            colLapisan.FillWeight = 26F;
+            colLapisan.HeaderText = "Lapisan (barang · masuk)";
+            colLapisan.MinimumWidth = 6;
+            colLapisan.Name = "colLapisan";
+            colLapisan.ReadOnly = true;
+            // 
+            // colMasuk
+            // 
+            colMasuk.DataPropertyName = "TanggalMasuk";
+            colMasuk.FillWeight = 8F;
+            colMasuk.HeaderText = "Masuk";
+            colMasuk.MinimumWidth = 6;
+            colMasuk.Name = "colMasuk";
+            colMasuk.ReadOnly = true;
+            // 
+            // colSisa
+            // 
+            colSisa.DataPropertyName = "SisaStok";
+            colSisa.FillWeight = 8F;
+            colSisa.HeaderText = "Sisa";
+            colSisa.MinimumWidth = 6;
+            colSisa.Name = "colSisa";
+            colSisa.ReadOnly = true;
+            // 
+            // colBeli
+            // 
+            colBeli.DataPropertyName = "HargaBeli";
+            colBeli.FillWeight = 15F;
+            colBeli.HeaderText = "\tHarga beli";
+            colBeli.MinimumWidth = 6;
+            colBeli.Name = "colBeli";
+            colBeli.ReadOnly = true;
+            // 
+            // colJualL
+            // 
+            colJualL.DataPropertyName = "HargaJual";
+            colJualL.FillWeight = 15F;
+            colJualL.HeaderText = "\tHarga jual";
+            colJualL.MinimumWidth = 6;
+            colJualL.Name = "colJualL";
+            colJualL.ReadOnly = true;
+            // 
+            // colLaba
+            // 
+            colLaba.DataPropertyName = "LabaPerUnit";
+            colLaba.FillWeight = 16F;
+            colLaba.HeaderText = "\tLaba/unit";
+            colLaba.MinimumWidth = 6;
+            colLaba.Name = "colLaba";
+            colLaba.ReadOnly = true;
+            // 
+            // colPotensi
+            // 
+            colPotensi.DataPropertyName = "PotensiLaba";
+            colPotensi.FillWeight = 16F;
+            colPotensi.HeaderText = "Potensi laba";
+            colPotensi.MinimumWidth = 6;
+            colPotensi.Name = "colPotensi";
+            colPotensi.ReadOnly = true;
             // 
             // lblCatatanLapisan
             // 
             lblCatatanLapisan.Dock = DockStyle.Bottom;
             lblCatatanLapisan.Font = new Font("Leelawadee UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCatatanLapisan.Location = new Point(3, 548);
+            lblCatatanLapisan.Location = new Point(3, 551);
             lblCatatanLapisan.Name = "lblCatatanLapisan";
             lblCatatanLapisan.Size = new Size(810, 44);
             lblCatatanLapisan.TabIndex = 0;
@@ -319,10 +436,10 @@
             // 
             tabRiwayat.BackColor = Color.White;
             tabRiwayat.Controls.Add(dgvRiwayat);
-            tabRiwayat.Location = new Point(4, 32);
+            tabRiwayat.Location = new Point(4, 29);
             tabRiwayat.Name = "tabRiwayat";
             tabRiwayat.Padding = new Padding(3);
-            tabRiwayat.Size = new Size(816, 595);
+            tabRiwayat.Size = new Size(816, 598);
             tabRiwayat.TabIndex = 2;
             tabRiwayat.Text = "Riwayat Harga";
             // 
@@ -370,8 +487,62 @@
             dgvRiwayat.RowHeadersWidth = 51;
             dgvRiwayat.RowTemplate.Height = 56;
             dgvRiwayat.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRiwayat.Size = new Size(810, 589);
+            dgvRiwayat.Size = new Size(810, 592);
             dgvRiwayat.TabIndex = 3;
+            // 
+            // colWaktuR
+            // 
+            colWaktuR.DataPropertyName = "WaktuPerubahan";
+            colWaktuR.FillWeight = 16F;
+            colWaktuR.HeaderText = "Waktu";
+            colWaktuR.MinimumWidth = 6;
+            colWaktuR.Name = "colWaktuR";
+            colWaktuR.ReadOnly = true;
+            // 
+            // colBarangR
+            // 
+            colBarangR.DataPropertyName = "NamaBarang";
+            colBarangR.FillWeight = 22F;
+            colBarangR.HeaderText = "Barang";
+            colBarangR.MinimumWidth = 6;
+            colBarangR.Name = "colBarangR";
+            colBarangR.ReadOnly = true;
+            // 
+            // colBeliR
+            // 
+            colBeliR.DataPropertyName = "HargaLama";
+            colBeliR.FillWeight = 18F;
+            colBeliR.HeaderText = "Harga jual lama";
+            colBeliR.MinimumWidth = 6;
+            colBeliR.Name = "colBeliR";
+            colBeliR.ReadOnly = true;
+            // 
+            // colJualR
+            // 
+            colJualR.DataPropertyName = "HargaBaru";
+            colJualR.FillWeight = 18F;
+            colJualR.HeaderText = "Harga jual baru";
+            colJualR.MinimumWidth = 6;
+            colJualR.Name = "colJualR";
+            colJualR.ReadOnly = true;
+            // 
+            // colOleh
+            // 
+            colOleh.DataPropertyName = "Admin";
+            colOleh.FillWeight = 12F;
+            colOleh.HeaderText = "Oleh";
+            colOleh.MinimumWidth = 6;
+            colOleh.Name = "colOleh";
+            colOleh.ReadOnly = true;
+            // 
+            // colAlasan
+            // 
+            colAlasan.DataPropertyName = "Alasan";
+            colAlasan.FillWeight = 14F;
+            colAlasan.HeaderText = "Alasan";
+            colAlasan.MinimumWidth = 6;
+            colAlasan.Name = "colAlasan";
+            colAlasan.ReadOnly = true;
             // 
             // pnlGap
             // 
@@ -512,9 +683,9 @@
             txtAlasan.ForeColor = Color.FromArgb(18, 55, 42);
             txtAlasan.Location = new Point(20, 318);
             txtAlasan.Name = "txtAlasan";
+            txtAlasan.PlaceholderText = "Contoh : Harga beli naik dari pemasok";
             txtAlasan.Size = new Size(298, 31);
             txtAlasan.TabIndex = 9;
-            txtAlasan.Text = "Contoh : Harga beli naik dari pemasok";
             // 
             // nudJualBaru
             // 
@@ -826,177 +997,6 @@
             lblPotensiJudul.Size = new Size(98, 20);
             lblPotensiJudul.TabIndex = 2;
             lblPotensiJudul.Text = "Potensi Laba";
-            // 
-            // colKode
-            // 
-            colKode.DataPropertyName = "Kode";
-            colKode.FillWeight = 12F;
-            colKode.HeaderText = "Kode";
-            colKode.MinimumWidth = 6;
-            colKode.Name = "colKode";
-            colKode.ReadOnly = true;
-            // 
-            // colBarang
-            // 
-            colBarang.DataPropertyName = "Nama";
-            colBarang.FillWeight = 26F;
-            colBarang.HeaderText = "Barang";
-            colBarang.MinimumWidth = 6;
-            colBarang.Name = "colBarang";
-            colBarang.ReadOnly = true;
-            // 
-            // colStok
-            // 
-            colStok.DataPropertyName = "Stok";
-            colStok.FillWeight = 9F;
-            colStok.HeaderText = "Stok";
-            colStok.MinimumWidth = 6;
-            colStok.Name = "colStok";
-            colStok.ReadOnly = true;
-            // 
-            // colBeliTerakhir
-            // 
-            colBeliTerakhir.DataPropertyName = "HargaBeliTerakhir";
-            colBeliTerakhir.FillWeight = 18F;
-            colBeliTerakhir.HeaderText = "Harga beli terakhir";
-            colBeliTerakhir.MinimumWidth = 6;
-            colBeliTerakhir.Name = "colBeliTerakhir";
-            colBeliTerakhir.ReadOnly = true;
-            // 
-            // colJual
-            // 
-            colJual.DataPropertyName = "Harga";
-            colJual.FillWeight = 17F;
-            colJual.HeaderText = "\tHarga jual";
-            colJual.MinimumWidth = 6;
-            colJual.Name = "colJual";
-            colJual.ReadOnly = true;
-            // 
-            // colLabaBaru
-            // 
-            colLabaBaru.DataPropertyName = "LabaPerUnitTerbaru";
-            colLabaBaru.FillWeight = 18F;
-            colLabaBaru.HeaderText = "\tLaba/unit (terbaru)";
-            colLabaBaru.MinimumWidth = 6;
-            colLabaBaru.Name = "colLabaBaru";
-            colLabaBaru.ReadOnly = true;
-            // 
-            // colLapisan
-            // 
-            colLapisan.DataPropertyName = "NamaBarang";
-            colLapisan.FillWeight = 26F;
-            colLapisan.HeaderText = "Lapisan (barang · masuk)";
-            colLapisan.MinimumWidth = 6;
-            colLapisan.Name = "colLapisan";
-            colLapisan.ReadOnly = true;
-            // 
-            // colMasuk
-            // 
-            colMasuk.DataPropertyName = "TanggalMasuk";
-            colMasuk.FillWeight = 8F;
-            colMasuk.HeaderText = "Masuk";
-            colMasuk.MinimumWidth = 6;
-            colMasuk.Name = "colMasuk";
-            colMasuk.ReadOnly = true;
-            // 
-            // colSisa
-            // 
-            colSisa.DataPropertyName = "SisaStok";
-            colSisa.FillWeight = 8F;
-            colSisa.HeaderText = "Sisa";
-            colSisa.MinimumWidth = 6;
-            colSisa.Name = "colSisa";
-            colSisa.ReadOnly = true;
-            // 
-            // colBeli
-            // 
-            colBeli.DataPropertyName = "HargaBeli";
-            colBeli.FillWeight = 15F;
-            colBeli.HeaderText = "\tHarga beli";
-            colBeli.MinimumWidth = 6;
-            colBeli.Name = "colBeli";
-            colBeli.ReadOnly = true;
-            // 
-            // colJualL
-            // 
-            colJualL.DataPropertyName = "HargaJual";
-            colJualL.FillWeight = 15F;
-            colJualL.HeaderText = "\tHarga jual";
-            colJualL.MinimumWidth = 6;
-            colJualL.Name = "colJualL";
-            colJualL.ReadOnly = true;
-            // 
-            // colLaba
-            // 
-            colLaba.DataPropertyName = "LabaPerUnit";
-            colLaba.FillWeight = 16F;
-            colLaba.HeaderText = "\tLaba/unit";
-            colLaba.MinimumWidth = 6;
-            colLaba.Name = "colLaba";
-            colLaba.ReadOnly = true;
-            // 
-            // colPotensi
-            // 
-            colPotensi.DataPropertyName = "PotensiLaba";
-            colPotensi.FillWeight = 16F;
-            colPotensi.HeaderText = "Potensi laba";
-            colPotensi.MinimumWidth = 6;
-            colPotensi.Name = "colPotensi";
-            colPotensi.ReadOnly = true;
-            // 
-            // colWaktuR
-            // 
-            colWaktuR.DataPropertyName = "WaktuPerubahan";
-            colWaktuR.FillWeight = 16F;
-            colWaktuR.HeaderText = "Waktu";
-            colWaktuR.MinimumWidth = 6;
-            colWaktuR.Name = "colWaktuR";
-            colWaktuR.ReadOnly = true;
-            // 
-            // colBarangR
-            // 
-            colBarangR.DataPropertyName = "NamaBarang";
-            colBarangR.FillWeight = 22F;
-            colBarangR.HeaderText = "Barang";
-            colBarangR.MinimumWidth = 6;
-            colBarangR.Name = "colBarangR";
-            colBarangR.ReadOnly = true;
-            // 
-            // colBeliR
-            // 
-            colBeliR.DataPropertyName = "HargaLama";
-            colBeliR.FillWeight = 18F;
-            colBeliR.HeaderText = "Harga jual lama";
-            colBeliR.MinimumWidth = 6;
-            colBeliR.Name = "colBeliR";
-            colBeliR.ReadOnly = true;
-            // 
-            // colJualR
-            // 
-            colJualR.DataPropertyName = "HargaBaru";
-            colJualR.FillWeight = 18F;
-            colJualR.HeaderText = "Harga jual baru";
-            colJualR.MinimumWidth = 6;
-            colJualR.Name = "colJualR";
-            colJualR.ReadOnly = true;
-            // 
-            // colOleh
-            // 
-            colOleh.DataPropertyName = "Admin";
-            colOleh.FillWeight = 12F;
-            colOleh.HeaderText = "Oleh";
-            colOleh.MinimumWidth = 6;
-            colOleh.Name = "colOleh";
-            colOleh.ReadOnly = true;
-            // 
-            // colAlasan
-            // 
-            colAlasan.DataPropertyName = "Alasan";
-            colAlasan.FillWeight = 14F;
-            colAlasan.HeaderText = "Alasan";
-            colAlasan.MinimumWidth = 6;
-            colAlasan.Name = "colAlasan";
-            colAlasan.ReadOnly = true;
             // 
             // ucLaba
             // 

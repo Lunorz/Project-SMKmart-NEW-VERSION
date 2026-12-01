@@ -64,6 +64,7 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.SeaGreen;
             panel1.Controls.Add(fotoGir);
+            panel1.Controls.Add(fotoRiwayat);
             panel1.Controls.Add(kembali_ke_login2);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(label5);
@@ -128,7 +129,6 @@
             // panel2
             // 
             panel2.BackColor = Color.Honeydew;
-            panel2.Controls.Add(fotoRiwayat);
             panel2.Controls.Add(panel4);
             panel2.Controls.Add(panel3);
             panel2.Dock = DockStyle.Top;
@@ -140,7 +140,7 @@
             // 
             // fotoRiwayat
             // 
-            fotoRiwayat.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            fotoRiwayat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             fotoRiwayat.BackColor = Color.Transparent;
             fotoRiwayat.Cursor = Cursors.Hand;
             fotoRiwayat.Image = (Image)resources.GetObject("fotoRiwayat.Image");
@@ -342,6 +342,7 @@
             Text = "Dashboard_kasir";
             WindowState = FormWindowState.Maximized;
             FormClosed += Dashboard_kasir_FormClosed;
+            FormClosing += Dashboard_kasir_FormClosing;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)fotoGir).EndInit();

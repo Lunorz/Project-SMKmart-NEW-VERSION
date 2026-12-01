@@ -14,6 +14,9 @@ namespace project_akhir_stock_gudang
 
             dashboardKasir = dashboard;
 
+            lblKembaliKeKasir.BringToFront();
+            AturPosisiTombolKembali();
+
           
             ucRiwayatTransaksi1.LihatStruk +=
                 UcRiwayatTransaksi1_LihatStruk;
@@ -81,6 +84,27 @@ namespace project_akhir_stock_gudang
         {
             dashboardKasir.Show();
             dashboardKasir.Activate();
+        }
+
+        private void lblKembaliKeKasir_Click(object? sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void formRiwayatTransaksiKasir_Resize(object? sender, EventArgs e)
+        {
+            AturPosisiTombolKembali();
+        }
+
+        private void AturPosisiTombolKembali()
+        {
+            if (ClientSize.Width <= 0)
+                return;
+
+            lblKembaliKeKasir.Location = new Point(
+                Math.Max(0, ClientSize.Width - lblKembaliKeKasir.Width - 16),
+                8);
+            lblKembaliKeKasir.BringToFront();
         }
     }
 }

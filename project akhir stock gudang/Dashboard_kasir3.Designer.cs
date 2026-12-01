@@ -262,6 +262,7 @@
             Text = "Dashboard_kasir3";
             WindowState = FormWindowState.Maximized;
             FormClosed += Dashboard_kasir3_FormClosed;
+            FormClosing += Dashboard_kasir3_FormClosing;
             Load += Dashboard_kasir3_Load;
             panel2.ResumeLayout(false);
             panel4.ResumeLayout(false);

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +23,9 @@ namespace project_akhir_stock_gudang
         public Dashboard_kasir(List<DetailTransaksi> dataKeranjang, string username)
         {
             InitializeComponent();
+            Image? ikonLama = fotoGir.Image;
+            fotoGir.Image = BuatIkonPutih(ikonLama);
+            ikonLama?.Dispose();
             UiTheme.ApplyCashierPanelDecoration(panel5);
             UiTheme.DecorateCashierButton(tambah_ke_keranjang, false);
             UiTheme.DecorateCashierButton(menuju_dashboard2);
@@ -44,6 +47,33 @@ namespace project_akhir_stock_gudang
             this.KeyPreview = true;
             this.KeyDown += Dashboard_kasir_KeyDown;
 
+        }
+
+        private static Image? BuatIkonPutih(Image? sumber)
+        {
+            if (sumber == null)
+                return null;
+
+            Bitmap ikon = new Bitmap(sumber.Width, sumber.Height,
+                System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+
+            using (Graphics graphics = Graphics.FromImage(ikon))
+            {
+                graphics.Clear(Color.Transparent);
+                graphics.DrawImageUnscaled(sumber, 0, 0);
+            }
+
+            for (int x = 0; x < ikon.Width; x++)
+            {
+                for (int y = 0; y < ikon.Height; y++)
+                {
+                    Color piksel = ikon.GetPixel(x, y);
+                    if (piksel.A > 0)
+                        ikon.SetPixel(x, y, Color.FromArgb(piksel.A, Color.White));
+                }
+            }
+
+            return ikon;
         }
 
         private void Dashboard_kasir_Resize(object? sender, EventArgs e)
@@ -69,8 +99,14 @@ namespace project_akhir_stock_gudang
             panel1.Location = new Point(0, 0);
             panel1.Size = new Size(lebar, tinggiHeader);
 
+            fotoGir.Location = new Point(lebar - fotoGir.Width - 36, 10);
+            fotoGir.Size = new Size(30, 30);
+
             panel2.Location = new Point(0, tinggiHeader);
             panel2.Size = new Size(lebar, tinggiInfo);
+
+            fotoRiwayat.Location = new Point(lebar - fotoRiwayat.Width - 72, 10);
+            fotoRiwayat.Size = new Size(30, 30);
 
             int tinggiKonten = Math.Max(180, tinggi - tinggiHeader - tinggiInfo);
             panel5.Location = new Point(0, tinggiHeader + tinggiInfo);
@@ -107,12 +143,27 @@ namespace project_akhir_stock_gudang
             panel1.BringToFront();
             panel2.BringToFront();
             panel5.BringToFront();
+            fotoGir.BringToFront();
+            kembali_ke_login2.BringToFront();
+            fotoRiwayat.BringToFront();
             panel5.Invalidate();
         }
 
         private void Dashboard_kasir_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void Dashboard_kasir_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (MessageBox.Show(
+                    "Apakah Anda yakin ingin keluar dari kasir?",
+                    "Konfirmasi Keluar",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+            }
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -371,6 +422,15 @@ namespace project_akhir_stock_gudang
 
         private void kembali_ke_login2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show(
+                    "Apakah Anda yakin ingin keluar dari kasir?",
+                    "Konfirmasi Keluar",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
             Form1 kembali2 = new Form1();
             kembali2.Show();
             this.Hide();

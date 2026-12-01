@@ -269,6 +269,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Login ONE-mart";
             FormClosed += Form1_FormClosed;
+            FormClosing += Form1_FormClosing;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);

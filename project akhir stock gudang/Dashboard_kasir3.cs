@@ -335,6 +335,18 @@ namespace project_akhir_stock_gudang
             Application.Exit();
         }
 
+        private void Dashboard_kasir3_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (MessageBox.Show(
+                    "Apakah Anda yakin ingin keluar dari kasir?",
+                    "Konfirmasi Keluar",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+            }
+        }
+
         private void Dashboard_kasir3_Load(object sender, EventArgs e)
         {
 

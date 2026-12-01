@@ -19,6 +19,7 @@ namespace project_akhir_stock_gudang
         {
             InitializeComponent();
             UiAkunSaya.Apply(this);
+            Resize += ucAkunSayaKasir_Resize;
 
             usernameKasir = username ?? "";
 
@@ -48,11 +49,28 @@ namespace project_akhir_stock_gudang
             lblKembaliKeKasir.Click += lblKembaliKeKasir_Click;
 
             PeriksaKekuatanPassword();
+            AturPosisiTombolKembali();
 
             if (!string.IsNullOrWhiteSpace(usernameKasir))
             {
                 MuatInformasiAkun();
             }
+        }
+
+        private void ucAkunSayaKasir_Resize(object? sender, EventArgs e)
+        {
+            AturPosisiTombolKembali();
+        }
+
+        private void AturPosisiTombolKembali()
+        {
+            if (pnlPage.ClientSize.Width <= 0)
+                return;
+
+            lblKembaliKeKasir.Location = new Point(
+                Math.Max(0, pnlPage.ClientSize.Width - lblKembaliKeKasir.Width - 24),
+                4);
+            lblKembaliKeKasir.BringToFront();
         }
 
         public void AturUsername(string username)

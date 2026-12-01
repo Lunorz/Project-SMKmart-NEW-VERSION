@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFormGudang));
             pnlSideBarGudangMainform = new GradientPanel();
+            pictureBox1 = new PictureBox();
             btnPengaturan = new Button();
             btmMenuKeluar = new Button();
             btnMenuKeluarGudangMainform = new Button();
@@ -42,11 +43,10 @@
             pnlTopLineGudangMainform = new Panel();
             pnlContentGudangMainform = new Panel();
             ucDashboardGudang1 = new ucDashboardGudang();
-            pictureBox1 = new PictureBox();
             pnlSideBarGudangMainform.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlTopBarGudangMainform.SuspendLayout();
             pnlContentGudangMainform.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlSideBarGudangMainform
@@ -68,6 +68,17 @@
             pnlSideBarGudangMainform.Size = new Size(260, 943);
             pnlSideBarGudangMainform.TabIndex = 0;
             pnlSideBarGudangMainform.Paint += pnlSideBarGudangMainform_Paint;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(69, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(121, 79);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 8;
+            pictureBox1.TabStop = false;
             // 
             // btnPengaturan
             // 
@@ -165,6 +176,7 @@
             // 
             // pnlTopBarGudangMainform
             // 
+            pnlTopBarGudangMainform.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlTopBarGudangMainform.Controls.Add(lblJudulGudangMainform);
             pnlTopBarGudangMainform.Controls.Add(pnlTopLineGudangMainform);
             pnlTopBarGudangMainform.Location = new Point(260, 0);
@@ -213,17 +225,6 @@
             ucDashboardGudang1.Size = new Size(1270, 879);
             ucDashboardGudang1.TabIndex = 0;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.BackColor = Color.Transparent;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(69, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(121, 79);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 8;
-            pictureBox1.TabStop = false;
-            // 
             // MainFormGudang
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -240,10 +241,10 @@
             WindowState = FormWindowState.Maximized;
             FormClosed += MainFormGudang_FormClosed;
             pnlSideBarGudangMainform.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlTopBarGudangMainform.ResumeLayout(false);
             pnlTopBarGudangMainform.PerformLayout();
             pnlContentGudangMainform.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
