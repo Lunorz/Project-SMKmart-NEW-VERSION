@@ -48,6 +48,8 @@
             pnlTambahDalam1 = new Panel();
             lblHargaBeliAwal = new Label();
             HargaBeliAwal = new TextBox();
+            lblKedaluwarsaAwal = new Label();
+            dtpKedaluwarsaAwal = new DateTimePicker();
             lblStockAwal = new Label();
             numStockAwal = new NumericUpDown();
             txtHargaBarang = new TextBox();
@@ -267,6 +269,8 @@
             pnlTambahDalam1.BackColor = Color.White;
             pnlTambahDalam1.Controls.Add(lblHargaBeliAwal);
             pnlTambahDalam1.Controls.Add(HargaBeliAwal);
+            pnlTambahDalam1.Controls.Add(lblKedaluwarsaAwal);
+            pnlTambahDalam1.Controls.Add(dtpKedaluwarsaAwal);
             pnlTambahDalam1.Controls.Add(lblStockAwal);
             pnlTambahDalam1.Controls.Add(numStockAwal);
             pnlTambahDalam1.Controls.Add(txtHargaBarang);
@@ -280,6 +284,7 @@
             pnlTambahDalam1.Controls.Add(lblKode1);
             pnlTambahDalam1.Controls.Add(pnlHeaderTambah1);
             pnlTambahDalam1.Dock = DockStyle.Fill;
+            pnlTambahDalam1.AutoScroll = true;
             pnlTambahDalam1.Location = new Point(1, 1);
             pnlTambahDalam1.Name = "pnlTambahDalam1";
             pnlTambahDalam1.Size = new Size(338, 650);
@@ -355,13 +360,33 @@
             btnSimpan1.FlatStyle = FlatStyle.Flat;
             btnSimpan1.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSimpan1.ForeColor = Color.White;
-            btnSimpan1.Location = new Point(20, 515);
+            btnSimpan1.Location = new Point(20, 560);
             btnSimpan1.Name = "btnSimpan1";
             btnSimpan1.Size = new Size(298, 40);
             btnSimpan1.TabIndex = 7;
             btnSimpan1.Text = "Simpan barang";
             btnSimpan1.UseVisualStyleBackColor = false;
             btnSimpan1.Click += btnSimpan1_Click;
+            // 
+            // lblKedaluwarsaAwal
+            // 
+            lblKedaluwarsaAwal.AutoSize = true;
+            lblKedaluwarsaAwal.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblKedaluwarsaAwal.ForeColor = Color.FromArgb(79, 106, 92);
+            lblKedaluwarsaAwal.Location = new Point(20, 492);
+            lblKedaluwarsaAwal.Name = "lblKedaluwarsaAwal";
+            lblKedaluwarsaAwal.Size = new Size(164, 20);
+            lblKedaluwarsaAwal.TabIndex = 14;
+            lblKedaluwarsaAwal.Text = "Tanggal kedaluwarsa";
+            // 
+            // dtpKedaluwarsaAwal
+            // 
+            dtpKedaluwarsaAwal.Format = DateTimePickerFormat.Short;
+            dtpKedaluwarsaAwal.Location = new Point(20, 515);
+            dtpKedaluwarsaAwal.Name = "dtpKedaluwarsaAwal";
+            dtpKedaluwarsaAwal.Size = new Size(298, 31);
+            dtpKedaluwarsaAwal.TabIndex = 15;
+            dtpKedaluwarsaAwal.Value = DateTime.Today.AddYears(1);
             // 
             // txtKategori1
             // 
@@ -530,5 +555,7 @@
         private NumericUpDown numStockAwal;
         private Label lblHargaBeliAwal;
         private TextBox HargaBeliAwal;
+        private Label lblKedaluwarsaAwal;
+        private DateTimePicker dtpKedaluwarsaAwal;
     }
 }

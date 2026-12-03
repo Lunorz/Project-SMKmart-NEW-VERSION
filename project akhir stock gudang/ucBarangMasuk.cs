@@ -260,6 +260,15 @@ namespace project_akhir_stock_gudang
 
             decimal hargaJual = nudHargaJual.Value;
 
+            DateTime tanggalKedaluwarsa = dtpKedaluwarsaGudang2.Value.Date;
+
+            if (tanggalKedaluwarsa <= DateTime.Today)
+            {
+                MessageBox.Show("Tanggal kedaluwarsa harus lebih besar dari hari ini.");
+                dtpKedaluwarsaGudang2.Focus();
+                return;
+            }
+
             string asal = txtAsalGudang2.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(asal))
@@ -322,6 +331,7 @@ namespace project_akhir_stock_gudang
                     Jumlah = jumlah,
                     HargaBeli = hargaBeli,
                      HargaJual = hargaJual,
+                     TanggalKedaluwarsa = tanggalKedaluwarsa,
                      AsalBarang = asal,
                     Catatan = txtCatatanGudang2.Text.Trim(),
                     Petugas = usernamePetugas
@@ -334,6 +344,7 @@ namespace project_akhir_stock_gudang
                     KodeBarang = produk.Kode,
                     NamaBarang = produk.Nama,
                     TanggalMasuk = waktuMasuk,
+                     TanggalKedaluwarsa = tanggalKedaluwarsa,
                     Petugas = usernamePetugas,
                     StokAwal = jumlah,
                     SisaStok = jumlah,
@@ -424,6 +435,7 @@ namespace project_akhir_stock_gudang
             nudJumlahGudang2.Value = 0;
             nudHargaBeli.Value = 0;
             nudHargaJual.Value = 0;
+            dtpKedaluwarsaGudang2.Value = DateTime.Today.AddYears(1);
             txtAsalGudang2.Clear();
             txtCatatanGudang2.Clear();
         }

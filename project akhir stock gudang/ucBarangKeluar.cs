@@ -264,6 +264,7 @@ namespace project_akhir_stock_gudang
                         KodeBarang = x.KodeBarang,
                         NamaBarang = x.NamaBarang,
                         TanggalMasuk = x.TanggalMasuk,
+                        TanggalKedaluwarsa = x.TanggalKedaluwarsa,
                         Petugas = x.Petugas,
                         NomorSuratJalan = x.NomorSuratJalan,
                         StokAwal = x.StokAwal,

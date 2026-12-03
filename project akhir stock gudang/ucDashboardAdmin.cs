@@ -17,6 +17,7 @@ namespace project_akhir_stock_gudang
         private List<BarangMasuk> daftarMasuk = new List<BarangMasuk>();
         private List<BarangKeluarSimpan> daftarKeluar = new List<BarangKeluarSimpan>();
         private List<KoreksiStokSimpan> daftarKoreksi = new List<KoreksiStokSimpan>();
+        private List<LapisanStok> daftarLapisanStok = new List<LapisanStok>();
         public event EventHandler? LihatLaporanDiminta;
         private class AktivitasDashboard
         {
@@ -64,11 +65,15 @@ namespace project_akhir_stock_gudang
                     x.Stok <= x.StokMinimum
                 );
 
+            int peringatanKedaluwarsa = PeringatanKedaluwarsaService
+                .Ambil(daftarLapisanStok)
+                .Count;
+
 
             lblJual.Text = "Rp " + pendapatanHariIni.ToString("N0");
             lblTrx.Text = jumlahTransaksi.ToString("N0");
             lblUser.Text = jumlahAkun.ToString("N0");
-            lblStok.Text = stokMenipis.ToString("N0");
+            lblStok.Text = (stokMenipis + peringatanKedaluwarsa).ToString("N0");
         }
 
 
@@ -185,6 +190,8 @@ namespace project_akhir_stock_gudang
                 daftarMasuk = BarangMasukJsonStore.Load();
                 daftarKeluar = BarangKeluarJsonStore.Load();
                 daftarKoreksi = KoreksiStokJsonStore.Load();
+                daftarLapisanStok = LapisanStokJsonStore.Load()
+                    ?? new List<LapisanStok>();
 
                 TampilkanKartuDashboard();
                 TampilkanTransaksiTerbaru();

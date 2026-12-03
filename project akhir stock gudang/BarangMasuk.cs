@@ -5,6 +5,7 @@ namespace project_akhir_stock_gudang
     public class BarangMasuk
     {
         public DateTime Waktu { get; set; }
+        public DateTime? TanggalKedaluwarsa { get; set; }
 
         public string KodeBarang { get; set; } = "";
 

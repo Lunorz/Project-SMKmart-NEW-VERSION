@@ -341,6 +341,16 @@ namespace project_akhir_stock_gudang
             }
 
             int stokAwal = (int)numStockAwal.Value;
+            DateTime tanggalKedaluwarsa = dtpKedaluwarsaAwal.Value.Date;
+
+            if (stokAwal > 0 && tanggalKedaluwarsa <= DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Tanggal kedaluwarsa stok awal harus lebih besar dari hari ini."
+                );
+                dtpKedaluwarsaAwal.Focus();
+                return;
+            }
 
             decimal hargaBeliAwal = 0;
 
@@ -413,6 +423,7 @@ namespace project_akhir_stock_gudang
                         KodeBarang = produkBaru.Kode,
                         NamaBarang = produkBaru.Nama,
                         TanggalMasuk = DateTime.Now,
+                        TanggalKedaluwarsa = tanggalKedaluwarsa,
                         Petugas = usernameAdmin,
                         NomorSuratJalan = "SALDO-AWAL",
                         StokAwal = stokAwal,
@@ -629,6 +640,7 @@ namespace project_akhir_stock_gudang
             txtKategori1.Clear();
             txtHargaBarang.Clear();
             HargaBeliAwal.Clear();
+            dtpKedaluwarsaAwal.Value = DateTime.Today.AddYears(1);
 
             numStockAwal.Value = 0;
             numStockAwal.Enabled = true;

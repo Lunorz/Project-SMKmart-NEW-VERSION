@@ -13,6 +13,7 @@ namespace project_akhir_stock_gudang
 
     
         public DateTime TanggalMasuk { get; set; } = DateTime.Now;
+        public DateTime? TanggalKedaluwarsa { get; set; }
         public string Petugas { get; set; } = "";
         public string NomorSuratJalan { get; set; } = "";
 

@@ -19,6 +19,8 @@ namespace project_akhir_stock_gudang
 
         private List<BarangKeluarSimpan> daftarBarangKeluar =
             new List<BarangKeluarSimpan>();
+        private List<LapisanStok> daftarLapisanStok =
+            new List<LapisanStok>();
 
 
         public event EventHandler BukaBarangMasukDiminta;
@@ -77,6 +79,8 @@ namespace project_akhir_stock_gudang
 
                 daftarBarangKeluar = BarangKeluarJsonStore.Load()
                     ?? new List<BarangKeluarSimpan>();
+                daftarLapisanStok = LapisanStokJsonStore.Load()
+                    ?? new List<LapisanStok>();
 
                 HitungRingkasanDashboard();
 
@@ -189,6 +193,18 @@ namespace project_akhir_stock_gudang
                     produk.StokMinimum,
                     status,
                     "+" + saranRestok + " unit"
+                );
+            }
+
+            foreach (PeringatanKedaluwarsa peringatan in
+                     PeringatanKedaluwarsaService.Ambil(daftarLapisanStok))
+            {
+                dgvPeringatanGudang4.Rows.Add(
+                    peringatan.NamaBarang,
+                    peringatan.SisaStok,
+                    "-",
+                    peringatan.Keterangan,
+                    peringatan.TanggalKedaluwarsa.ToString("dd/MM/yyyy")
                 );
             }
         }

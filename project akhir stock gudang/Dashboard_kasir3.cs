@@ -487,6 +487,7 @@ namespace project_akhir_stock_gudang
                         KodeBarang = lapisan.KodeBarang,
                         NamaBarang = lapisan.NamaBarang,
                         TanggalMasuk = lapisan.TanggalMasuk,
+                         TanggalKedaluwarsa = lapisan.TanggalKedaluwarsa,
                         Petugas = lapisan.Petugas,
                         NomorSuratJalan = lapisan.NomorSuratJalan,
                         StokAwal = lapisan.StokAwal,

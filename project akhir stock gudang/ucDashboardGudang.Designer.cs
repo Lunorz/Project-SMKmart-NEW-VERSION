@@ -205,7 +205,7 @@
             // colMinmGudang4
             // 
             colMinmGudang4.FillWeight = 9F;
-            colMinmGudang4.HeaderText = "Min";
+            colMinmGudang4.HeaderText = "Min / Tgl";
             colMinmGudang4.MinimumWidth = 6;
             colMinmGudang4.Name = "colMinmGudang4";
             colMinmGudang4.ReadOnly = true;
@@ -244,7 +244,7 @@
             lblPeringatanGudang4.Name = "lblPeringatanGudang4";
             lblPeringatanGudang4.Size = new Size(258, 28);
             lblPeringatanGudang4.TabIndex = 0;
-            lblPeringatanGudang4.Text = "Peringatan Stok Minimum";
+            lblPeringatanGudang4.Text = "Peringatan Stok dan Kedaluwarsa";
             // 
             // pnlGapGudang4
             // 

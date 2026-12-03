@@ -49,6 +49,8 @@
             pnlFormDalamGudang = new Panel();
             txtLaba = new TextBox();
             lblLaba = new Label();
+            dtpKedaluwarsaGudang2 = new DateTimePicker();
+            lblKedaluwarsaGudang2 = new Label();
             nudHargaJual = new NumericUpDown();
             lblHargaJual = new Label();
             nudHargaBeli = new NumericUpDown();
@@ -284,6 +286,8 @@
             pnlFormDalamGudang.BackColor = Color.White;
             pnlFormDalamGudang.Controls.Add(txtLaba);
             pnlFormDalamGudang.Controls.Add(lblLaba);
+            pnlFormDalamGudang.Controls.Add(dtpKedaluwarsaGudang2);
+            pnlFormDalamGudang.Controls.Add(lblKedaluwarsaGudang2);
             pnlFormDalamGudang.Controls.Add(nudHargaJual);
             pnlFormDalamGudang.Controls.Add(lblHargaJual);
             pnlFormDalamGudang.Controls.Add(nudHargaBeli);
@@ -300,10 +304,31 @@
             pnlFormDalamGudang.Controls.Add(nudJumlahGudang2);
             pnlFormDalamGudang.Controls.Add(pnlHeaderFormGudang);
             pnlFormDalamGudang.Dock = DockStyle.Fill;
+            pnlFormDalamGudang.AutoScroll = true;
             pnlFormDalamGudang.Location = new Point(1, 1);
             pnlFormDalamGudang.Name = "pnlFormDalamGudang";
             pnlFormDalamGudang.Size = new Size(338, 650);
             pnlFormDalamGudang.TabIndex = 0;
+            // 
+            // lblKedaluwarsaGudang2
+            // 
+            lblKedaluwarsaGudang2.AutoSize = true;
+            lblKedaluwarsaGudang2.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblKedaluwarsaGudang2.ForeColor = Color.FromArgb(79, 106, 92);
+            lblKedaluwarsaGudang2.Location = new Point(20, 295);
+            lblKedaluwarsaGudang2.Name = "lblKedaluwarsaGudang2";
+            lblKedaluwarsaGudang2.Size = new Size(164, 20);
+            lblKedaluwarsaGudang2.TabIndex = 24;
+            lblKedaluwarsaGudang2.Text = "Tanggal kedaluwarsa";
+            // 
+            // dtpKedaluwarsaGudang2
+            // 
+            dtpKedaluwarsaGudang2.Format = DateTimePickerFormat.Short;
+            dtpKedaluwarsaGudang2.Location = new Point(20, 318);
+            dtpKedaluwarsaGudang2.Name = "dtpKedaluwarsaGudang2";
+            dtpKedaluwarsaGudang2.Size = new Size(298, 31);
+            dtpKedaluwarsaGudang2.TabIndex = 25;
+            dtpKedaluwarsaGudang2.Value = DateTime.Today.AddYears(1);
             // 
             // txtLaba
             // 
@@ -383,7 +408,7 @@
             txtCatatanGudang2.BorderStyle = BorderStyle.FixedSingle;
             txtCatatanGudang2.Font = new Font("Leelawadee UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtCatatanGudang2.ForeColor = Color.FromArgb(18, 55, 42);
-            txtCatatanGudang2.Location = new Point(20, 318);
+            txtCatatanGudang2.Location = new Point(20, 376);
             txtCatatanGudang2.Name = "txtCatatanGudang2";
             txtCatatanGudang2.PlaceholderText = "Opsional";
             txtCatatanGudang2.Size = new Size(298, 31);
@@ -395,7 +420,7 @@
             txtAsalGudang2.BorderStyle = BorderStyle.FixedSingle;
             txtAsalGudang2.Font = new Font("Leelawadee UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtAsalGudang2.ForeColor = Color.FromArgb(18, 55, 42);
-            txtAsalGudang2.Location = new Point(20, 376);
+            txtAsalGudang2.Location = new Point(20, 434);
             txtAsalGudang2.Name = "txtAsalGudang2";
             txtAsalGudang2.Size = new Size(298, 31);
             txtAsalGudang2.TabIndex = 15;
@@ -405,7 +430,7 @@
             lblCatatanGudang2.AutoSize = true;
             lblCatatanGudang2.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCatatanGudang2.ForeColor = Color.FromArgb(79, 106, 92);
-            lblCatatanGudang2.Location = new Point(21, 295);
+            lblCatatanGudang2.Location = new Point(21, 353);
             lblCatatanGudang2.Name = "lblCatatanGudang2";
             lblCatatanGudang2.Size = new Size(63, 20);
             lblCatatanGudang2.TabIndex = 14;
@@ -417,7 +442,7 @@
             lblAsalGudang2.AutoSize = true;
             lblAsalGudang2.Font = new Font("Leelawadee UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAsalGudang2.ForeColor = Color.FromArgb(79, 106, 92);
-            lblAsalGudang2.Location = new Point(20, 353);
+            lblAsalGudang2.Location = new Point(20, 411);
             lblAsalGudang2.Name = "lblAsalGudang2";
             lblAsalGudang2.Size = new Size(92, 20);
             lblAsalGudang2.TabIndex = 12;
@@ -453,7 +478,7 @@
             btnSimpanGudang2.FlatStyle = FlatStyle.Flat;
             btnSimpanGudang2.Font = new Font("Leelawadee UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSimpanGudang2.ForeColor = Color.White;
-            btnSimpanGudang2.Location = new Point(119, 414);
+            btnSimpanGudang2.Location = new Point(119, 472);
             btnSimpanGudang2.Name = "btnSimpanGudang2";
             btnSimpanGudang2.Size = new Size(200, 40);
             btnSimpanGudang2.TabIndex = 8;
@@ -466,7 +491,7 @@
             btnBersihkanGudang2.FlatAppearance.BorderColor = Color.FromArgb(213, 235, 223);
             btnBersihkanGudang2.FlatStyle = FlatStyle.Flat;
             btnBersihkanGudang2.ForeColor = Color.FromArgb(18, 55, 42);
-            btnBersihkanGudang2.Location = new Point(20, 414);
+            btnBersihkanGudang2.Location = new Point(20, 472);
             btnBersihkanGudang2.Name = "btnBersihkanGudang2";
             btnBersihkanGudang2.Size = new Size(98, 40);
             btnBersihkanGudang2.TabIndex = 7;
@@ -594,6 +619,8 @@
         private NumericUpDown nudHargaBeli;
         private TextBox txtLaba;
         private Label lblLaba;
+        private DateTimePicker dtpKedaluwarsaGudang2;
+        private Label lblKedaluwarsaGudang2;
         private NumericUpDown nudHargaJual;
         private DataGridViewTextBoxColumn colWaktuGudang2;
         private DataGridViewTextBoxColumn colBarangGudang2;

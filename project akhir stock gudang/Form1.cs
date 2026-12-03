@@ -2,6 +2,9 @@ namespace project_akhir_stock_gudang
 {
     public partial class Form1 : Form
     {
+        private static bool aplikasiSedangDitutup;
+        private bool penutupanDisetujui;
+
         public Form1()
         {
             InitializeComponent();
@@ -43,7 +46,11 @@ namespace project_akhir_stock_gudang
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            if (!aplikasiSedangDitutup)
+            {
+                aplikasiSedangDitutup = true;
+                Application.Exit();
+            }
         }
 
         private void tombol_batal_Click(object sender, EventArgs e)
@@ -53,6 +60,9 @@ namespace project_akhir_stock_gudang
 
         private void Form1_FormClosing(object? sender, FormClosingEventArgs e)
         {
+            if (penutupanDisetujui || aplikasiSedangDitutup)
+                return;
+
             if (MessageBox.Show(
                     "Apakah Anda yakin ingin keluar dari aplikasi?",
                     "Konfirmasi Keluar",
@@ -60,7 +70,10 @@ namespace project_akhir_stock_gudang
                     MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 e.Cancel = true;
+                return;
             }
+
+            penutupanDisetujui = true;
         }
 
         private void tombol_login_Click(object sender, EventArgs e)
@@ -90,8 +103,7 @@ namespace project_akhir_stock_gudang
             }
 
             if (username.Equals(
-            "admin",
-            StringComparison.OrdinalIgnoreCase))
+            "admin"))
             {
                 bool loginAdmin = false;
 
